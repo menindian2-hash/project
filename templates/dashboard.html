@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #121212;
+            color: #f5f5f5;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 12px rgba(255, 183, 77, 0.08);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #ffb74d;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        h4 {
+            color: #ffcc80;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .btn-custom {
+            background: #42a5f5;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-custom:hover {
+            background: #2196f3;
+        }
+
+        .group-id {
+            color: #90caf9;
+            font-weight: bold;
+        }
+
+        .label-text {
+            color: #ffb74d;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Welcome, {{ user.name }}</h2>
+
+    <!-- 🔹 ROOMMATE MATCHING SECTION -->
+    <div class="card">
+        <h4>Find Compatible Roommate</h4>
+        <a href="/find_roommate" class="btn btn-custom w-100">Find Roommate</a>
+    </div>
+
+    <!-- 🔹 GROUP MANAGEMENT -->
+    <div class="card">
+        <h4>Your Groups</h4>
+
+        {% if groups %}
+            {% for group in groups %}
+                <div class="card" style="background:#1b1b1b; border:1px solid #444; padding:18px;">
+
+                    <h5 style="color:#ffcc80; font-weight:bold;">
+                        {{ group.name }}
+                    </h5>
+
+                    <p style="margin:8px 0;">
+                        <span class="label-text">Group ID:</span>
+                        <span class="group-id">{{ group.id }}</span>
+                    </p>
+
+                    <div class="mt-2">
+                        <a href="/view_expenses/{{ group.id }}" class="btn btn-info btn-sm me-2">View Expenses</a>
+                        <a href="/add_expense/{{ group.id }}" class="btn btn-success btn-sm me-2">Add Expense</a>
+                        <a href="/expense_summary/{{ group.id }}" class="btn btn-warning btn-sm">Summary</a>
+                    </div>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="color:#bbb;">You are not part of any group yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- 🔹 CREATE GROUP -->
+    <div class="card">
+        <h4>Create New Group</h4>
+        <a href="/create_group" class="btn btn-custom w-100">Create Group</a>
+    </div>
+
+    <!-- 🔹 JOIN GROUP -->
+    <div class="card">
+        <h4>Join a Group</h4>
+        <a href="/join_group" class="btn btn-custom w-100">Join Group</a>
+    </div>
+
+    <!-- 🔹 LOGOUT -->
+    <div class="card text-center">
+        <a href="/logout" class="btn btn-danger w-100">Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>
